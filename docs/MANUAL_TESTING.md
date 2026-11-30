@@ -1,14 +1,17 @@
-# Testing Base Gems 1.15.2
+# Testing Base Gems 1.16.5
 
-Use Java 8, Forge 31.2.57 and OreSpawn 4.1.7.115021. The game jar is
-`build/libs/BaseGems-2.5.0.115021.jar`. Base Metals 3.0.3.115021 is optional.
+Use Java 8, Forge 36.2.34 and OreSpawn 4.1.7.116051. The game jar is
+`build/libs/BaseGems-2.5.0.116051.jar`. Base Metals 3.1.2.116051 is optional.
 
-Build the siblings, run `pinLocalCompanions`, then run `prepareEclipse` separately. Choose a normal launch:
+Run `prepareEclipse` and choose a normal launch:
 
 - `runClient.launch`: Base Gems and OreSpawn.
-- `runClientWithBaseMetals.launch`: adds the selected Base Metals candidate.
-- `runClientWithModernMetals.launch`: adds the pinned Modern Metals build.
-- `runClientWithBaseAndModern.launch`: adds both pinned metal candidates.
+- `runClientWithBaseMetals.launch`: adds published Base Metals 3.1.2.116051.
+- `runClientWithModernMetals.launch`: adds published Modern Metals 3.0.0.116051.
+- `runClientWithBaseAndModern.launch`: adds both metal mods.
+
+Pin the player and mapped jars before regenerating Eclipse with a local
+companion override.
 
 Use the matching versions in a separate launcher instance if testing packaged
 jars. Avoid duplicate copies of the same mod.
@@ -47,3 +50,9 @@ Restore it and restart before reconnecting.
 Use a copy for world upgrades. Keep the legacy registry sidecar, then check
 placed gems, door states, inventories, buckets and worn equipment. Save,
 leave and reopen the copy. See [migration](MIGRATION.md).
+
+Check the bow and crossbow at each draw stage, shield blocking and the fishing
+rod's cast model. 1.16 uses per-item model predicates for these. For a floor
+trapdoor or a door against a wall, nearby stone should stay visible through
+the holes, including when open or waterlogged. Connected bars should have
+vanilla joins without overlapping centre posts or caps.

@@ -12,7 +12,7 @@ import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
 import net.minecraft.fluid.FlowingFluid;
 import net.minecraft.fluid.Fluid;
-import net.minecraft.fluid.IFluidState;
+import net.minecraft.fluid.FluidState;
 import net.minecraft.item.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.BlockItem;
@@ -34,7 +34,7 @@ public final class ModContent {
     private static final Map<String, FluidContent> FLUIDS = new LinkedHashMap<>();
     private static final Map<Fluid, Integer> FLUID_COLOURS = new IdentityHashMap<>();
     private static final ItemGroup GEMS = new ItemGroup("basegems") {
-        @Override public ItemStack createIcon() { return new ItemStack(item("ruby_ingot")); }
+        @Override public ItemStack makeIcon() { return new ItemStack(item("ruby_ingot")); }
     };
 
     private ModContent() {}
@@ -60,14 +60,14 @@ public final class ModContent {
             FLUIDS.put(name, fluid);
             FlowingFluid source = new MoltenFluid.Source(name);
             FlowingFluid flowing = new MoltenFluid.Flowing(name);
-            fluid.source().bind(source);
-            fluid.flowing().bind(flowing);
+            fluid.source().setKey(source);
+            fluid.flowing().setKey(flowing);
             source.setRegistryName(id(name));
             flowing.setRegistryName(id("flowing_" + name));
             for (Fluid type : new Fluid[]{source, flowing}) {
                 FLUID_COLOURS.put(type, gem.colour() & 0xffffff);
-                for (IFluidState state : type.getStateContainer().getValidStates()) {
-                    Fluid.STATE_REGISTRY.add(state);
+                for (FluidState state : type.getStateDefinition().getPossibleStates()) {
+                    Fluid.FLUID_STATE_REGISTRY.add(state);
                 }
             }
         }
@@ -89,20 +89,20 @@ public final class ModContent {
                 BLOCKS.put(path, value);
                 event.getRegistry().register(value.setRegistryName(id(path)));
                 if (!path.startsWith("double_")) {
-                    ITEM_FACTORIES.put(path, () -> new BlockItem(value, new Item.Properties().group(GEMS)));
+                    ITEM_FACTORIES.put(path, () -> new BlockItem(value, new Item.Properties().tab(GEMS)));
                 }
             });
             FluidContent fluid = fluid(name);
             FlowingFluidBlock molten = new MoltenGemBlock(fluid.source().get());
-            fluid.block().bind(molten);
+            fluid.block().setKey(molten);
             BLOCKS.put(name, molten);
             event.getRegistry().register(molten.setRegistryName(id(name)));
             // The pre-flattening versions registered an item for the fluid block.
             ITEM_FACTORIES.put(name, () -> new BlockItem(molten, new Item.Properties()));
             ITEM_FACTORIES.put(name + "_bucket", () -> {
                 Item bucket = new GemBucketItem(fluid.source().get(),
-                        new Item.Properties().containerItem(Items.BUCKET).maxStackSize(1).group(GEMS));
-                fluid.bucket().bind(bucket);
+                        new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1).tab(GEMS));
+                fluid.bucket().setKey(bucket);
                 return bucket;
             });
         }
@@ -120,8 +120,8 @@ public final class ModContent {
 
     private static final class MoltenGemBlock extends FlowingFluidBlock {
         private MoltenGemBlock(FlowingFluid fluid) {
-            super(fluid, Block.Properties.create(Material.LAVA).doesNotBlockMovement()
-                    .hardnessAndResistance(100).variableOpacity());
+            super(fluid, Block.Properties.of(Material.LAVA).noCollission()
+                    .strength(100).dynamicShape());
         }
     }
 }

@@ -4,14 +4,19 @@ import zone.moddev.mc.basegems.content.FluidContent;
 import zone.moddev.mc.basegems.content.ModContent;
 import zone.moddev.mc.basegems.entity.ModEntities;
 
-import net.minecraft.block.Block;
 import net.minecraft.block.DoorBlock;
 import net.minecraft.block.PaneBlock;
 import net.minecraft.block.TrapDoorBlock;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.RenderTypeLookup;
+import net.minecraft.item.BowItem;
+import net.minecraft.item.FishingRodItem;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemModelsProperties;
+import net.minecraft.item.Items;
+import net.minecraft.item.ShieldItem;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.event.ColorHandlerEvent;
-import net.minecraftforge.fml.DeferredWorkQueue;
 import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import net.minecraftforge.fml.ExtensionPoint;
 import net.minecraftforge.fml.ModLoadingContext;
@@ -34,20 +39,45 @@ public final class ClientSetup {
     private static void setupRendering(FMLClientSetupEvent event) {
         RenderingRegistry.registerEntityRenderingHandler(ModEntities.CUSTOM_ARROW.get(), MaterialProjectileRenderer::new);
         RenderingRegistry.registerEntityRenderingHandler(ModEntities.CUSTOM_BOLT.get(), MaterialProjectileRenderer::new);
-        DeferredWorkQueue.runLater(ClientSetup::registerRenderLayers);
+        event.enqueueWork(() -> {
+            registerRenderLayers();
+            registerItemProperties();
+        });
+    }
+
+    private static void registerItemProperties() {
+        for (Item item : ModContent.items().values()) {
+            Item reference;
+            String[] properties;
+            if (item instanceof BowItem) {
+                // Gem crossbows retain their bow-style draw and release behaviour.
+                reference = Items.BOW;
+                properties = new String[]{"pull", "pulling"};
+            } else if (item instanceof ShieldItem) {
+                reference = Items.SHIELD;
+                properties = new String[]{"blocking"};
+            } else if (item instanceof FishingRodItem) {
+                reference = Items.FISHING_ROD;
+                properties = new String[]{"cast"};
+            } else continue;
+            for (String property : properties) {
+                ResourceLocation key = new ResourceLocation(property);
+                ItemModelsProperties.register(item, key, ItemModelsProperties.getProperty(reference, key));
+            }
+        }
     }
 
     private static void registerRenderLayers() {
         ModContent.blocks().forEach((name, block) -> {
             if (name.endsWith("_ore") || block instanceof DoorBlock
                     || block instanceof TrapDoorBlock || block instanceof PaneBlock) {
-                RenderTypeLookup.setRenderLayer(block, RenderType.getCutoutMipped());
+                RenderTypeLookup.setRenderLayer(block, RenderType.cutoutMipped());
             }
         });
         for (FluidContent fluid : ModContent.fluids().values()) {
-            RenderTypeLookup.setRenderLayer(fluid.source().get(), RenderType.getTranslucent());
-            RenderTypeLookup.setRenderLayer(fluid.flowing().get(), RenderType.getTranslucent());
-            RenderTypeLookup.setRenderLayer(fluid.block().get(), RenderType.getTranslucent());
+            RenderTypeLookup.setRenderLayer(fluid.source().get(), RenderType.translucent());
+            RenderTypeLookup.setRenderLayer(fluid.flowing().get(), RenderType.translucent());
+            RenderTypeLookup.setRenderLayer(fluid.block().get(), RenderType.translucent());
         }
     }
 

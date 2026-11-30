@@ -24,35 +24,35 @@ public final class GemSmeltingRecipe extends FurnaceRecipe {
     }
 
     private boolean allowed() {
-        return GemConfig.allows(getRecipeOutput().getItem().getRegistryName().getPath());
+        return GemConfig.allows(getResultItem().getItem().getRegistryName().getPath());
     }
 
     @Override public boolean matches(IInventory inventory, World world) {
         return allowed() && super.matches(inventory, world);
     }
 
-    @Override public ItemStack getCraftingResult(IInventory inventory) {
-        return allowed() ? super.getCraftingResult(inventory) : ItemStack.EMPTY;
+    @Override public ItemStack assemble(IInventory inventory) {
+        return allowed() ? super.assemble(inventory) : ItemStack.EMPTY;
     }
 
-    @Override public boolean isDynamic() { return !allowed(); }
+    @Override public boolean isSpecial() { return !allowed(); }
     @Override public IRecipeSerializer<?> getSerializer() { return SERIALIZER; }
 
     private static final class Serializer extends net.minecraftforge.registries.ForgeRegistryEntry<IRecipeSerializer<?>> implements IRecipeSerializer<GemSmeltingRecipe> {
         private Serializer() { setRegistryName(BaseGems.MOD_ID, "smelting"); }
-        @Override public GemSmeltingRecipe read(ResourceLocation id, JsonObject json) {
-            return new GemSmeltingRecipe(id, Ingredient.deserialize(json.get("ingredient")),
-                    CraftingHelper.getItemStack(JSONUtils.getJsonObject(json, "result"), true),
-                    JSONUtils.getFloat(json, "experience", 0.0F));
+        @Override public GemSmeltingRecipe fromJson(ResourceLocation id, JsonObject json) {
+            return new GemSmeltingRecipe(id, Ingredient.fromJson(json.get("ingredient")),
+                    CraftingHelper.getItemStack(JSONUtils.getAsJsonObject(json, "result"), true),
+                    JSONUtils.getAsFloat(json, "experience", 0.0F));
         }
 
-        @Override public GemSmeltingRecipe read(ResourceLocation id, PacketBuffer buffer) {
-            return new GemSmeltingRecipe(id, Ingredient.read(buffer), buffer.readItemStack(), buffer.readFloat());
+        @Override public GemSmeltingRecipe fromNetwork(ResourceLocation id, PacketBuffer buffer) {
+            return new GemSmeltingRecipe(id, Ingredient.fromNetwork(buffer), buffer.readItem(), buffer.readFloat());
         }
 
-        @Override public void write(PacketBuffer buffer, GemSmeltingRecipe recipe) {
-            recipe.getIngredients().get(0).write(buffer);
-            buffer.writeItemStack(recipe.getRecipeOutput());
+        @Override public void toNetwork(PacketBuffer buffer, GemSmeltingRecipe recipe) {
+            recipe.getIngredients().get(0).toNetwork(buffer);
+            buffer.writeItem(recipe.getResultItem());
             buffer.writeFloat(recipe.getExperience());
         }
 

@@ -13,8 +13,8 @@ group = project.mod_group
 version = project.mod_version
 base.archivesName = 'BaseGems'
 
-if (!(project.version ==~ /\d+\.\d+\.\d+\.115021/)) {
-    throw new GradleException('Use Major.Minor.Patch.115021 for Minecraft 1.15.2 on Forge.')
+if (!(project.version ==~ /\d+\.\d+\.\d+\.116051/)) {
+    throw new GradleException('Use Major.Minor.Patch.116051 for Minecraft 1.16.5 on Forge.')
 }
 
 // Gradle and Mavenizer use modern JDKs; the mod and game still use Java 8.
@@ -190,9 +190,9 @@ tasks.register('verifyFluidRegistration', Exec) {
 }
 tasks.named('check') { dependsOn 'verifyFluidRegistration' }
 
-apply from: 'gradle/release-115.gradle'
+apply from: 'gradle/release-116.gradle'
 
 apply from: 'gradle/normalize-javadoc-trees.gradle'
 
-apply from: 'gradle/verification-115.gradle'
-apply from: 'gradle/compatibility-115.gradle'
+apply from: 'gradle/verification-116.gradle'
+apply from: 'gradle/compatibility-116.gradle'

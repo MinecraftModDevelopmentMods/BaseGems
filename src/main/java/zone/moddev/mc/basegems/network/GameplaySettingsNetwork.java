@@ -26,8 +26,8 @@ public final class GameplaySettingsNetwork {
         channel = NetworkRegistry.newSimpleChannel(new ResourceLocation("basegems", "gameplay_settings"),
                 () -> "1", "1"::equals, "1"::equals);
         channel.messageBuilder(Settings.class, 0)
-                .encoder((message, buffer) -> { buffer.writeString(message.mode); buffer.writeLong(message.gems); })
-                .decoder(buffer -> new Settings(buffer.readString(32), buffer.readLong()))
+                .encoder((message, buffer) -> { buffer.writeUtf(message.mode); buffer.writeLong(message.gems); })
+                .decoder(buffer -> new Settings(buffer.readUtf(32), buffer.readLong()))
                 .loginIndex(message -> message.loginIndex, (message, index) -> message.loginIndex = index)
                 .buildLoginPacketList(local -> Collections.singletonList(
                         Pair.of("Base Gems gameplay settings", new Settings(GemConfig.activeMode(), enabledMask()))))
@@ -68,7 +68,7 @@ public final class GameplaySettingsNetwork {
         }
         String changes = requiredChanges(settings.mode, settings.gems, GemConfig.activeMode(), enabledMask());
         if (!changes.isEmpty()) {
-            context.getNetworkManager().closeChannel(new TranslationTextComponent("config.basegems.connection.mismatch", changes));
+            context.getNetworkManager().disconnect(new TranslationTextComponent("config.basegems.connection.mismatch", changes));
             return;
         }
         channel.reply(new Acknowledgement(), context);

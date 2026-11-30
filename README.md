@@ -1,4 +1,4 @@
-# Base Gems for Minecraft 1.15.2
+# Base Gems for Minecraft 1.16.5
 
 Base Gems adds 33 gemstones to Minecraft. Mine agate and amethyst in upper
 caves, look deeper for ruby and sapphire, or head down near bedrock for black
@@ -7,27 +7,27 @@ pieces, tools, weapons and shields.
 
 ## Installation
 
-Use Java 8 and Forge **31.2.57 for Minecraft 1.15.2** on both client and
+Use Java 8 and Forge **36.2.34 for Minecraft 1.16.5** on both client and
 server. Base Gems needs MMD OreSpawn and runs without MMDLib.
 
-Use [MMD OreSpawn 4.1.7.115021](https://github.com/MinecraftModDevelopmentMods/OreSpawn/releases/tag/4.1.7.115021)
-or a later compatible 1.15.2 release. It includes the fix for checking cave air
-at generation boundaries; no separate local engine is needed.
+Use [OreSpawn 4.1.7.116051](https://github.com/MinecraftModDevelopmentMods/OreSpawn/releases/tag/4.1.7.116051)
+or a later compatible 1.16.5 release. OreSpawn owns the deposits; Base Gems
+does not add a separate generator.
 
 Base Metals is optional for a new world. When installed together, use
-[Base Metals 3.0.3.115021](https://github.com/MinecraftModDevelopmentMods/BaseMetals/releases/tag/3.0.3.115021)
-or a later compatible 1.15.2 release. If your old
+[Base Metals 3.1.2.116051](https://github.com/MinecraftModDevelopmentMods/BaseMetals/releases/tag/3.1.2.116051)
+or a later compatible 1.16.5 release. If your old
 world contains Base Metals blocks or items, keep it installed for the upgrade.
 
 Gem crushing works with the Base Gems crackhammer on its own. With Base
-Metals installed its tools and crushers can use the same recipes. [Modern Metals 3.0.0.115021](https://github.com/MinecraftModDevelopmentMods/ModernMetals/releases/tag/3.0.0.115021)
-also supplies shared crushing when installed.
+Metals installed its tools and crushers can use the same recipes. [Modern Metals 3.0.0.116051](https://github.com/MinecraftModDevelopmentMods/ModernMetals/releases/tag/3.0.0.116051)
+can supply shared crushing when Base Metals is absent.
 
 ## Upgrading a world
 
-Make a separate copy before opening a 1.14.4 world in 1.15.2. Keep the
+Make a separate copy before opening a 1.15.2 world in 1.16.5. Keep the
 whole save, including `basegems-legacy-registry.dat` if it is present. Worlds
-from 1.10–1.12 should first go through the released Base Gems 1.13.2 upgrade.
+from 1.10â€“1.12 should first go through the released Base Gems 1.13.2 upgrade.
 [World upgrade details](docs/MIGRATION.md)
 
 ## Mining and trading
@@ -86,9 +86,9 @@ upgrade recipes are not part of this port.
 
 ## Development and credits
 
-The 1.15.2 branch uses ForgeGradle 7 and builds a Java 8 mod.
+The 1.16.5 branch uses ForgeGradle 7 and builds a Java 8 mod.
 See [building and Eclipse setup](docs/BUILDING.md) and the
-[manual testing](docs/MANUAL_TESTING.md), [porting notes](docs/PORTING_115.md)
+[manual testing](docs/MANUAL_TESTING.md), [porting notes](docs/PORTING_116.md)
 and the [changelog](CHANGELOG.txt).
 
 The gem artwork comes from the 1.12.2 branch. Thanks to Aedda, Eejit,

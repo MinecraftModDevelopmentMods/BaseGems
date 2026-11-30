@@ -33,5 +33,5 @@ final class GemItems {
                 ModEntities.CUSTOM_BOLT, properties(group)));
     }
 
-    private static Item.Properties properties(ItemGroup group) { return new Item.Properties().group(group); }
+    private static Item.Properties properties(ItemGroup group) { return new Item.Properties().tab(group); }
 }

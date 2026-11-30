@@ -21,7 +21,7 @@ accessors. The config screens retain the target's matrix-free signatures.
 The save-format, chunk-loader and worldgen-protection coremod descriptors
 match the mapped 1.15 classes; their existing legacy conversion is retained.
 
-Published dependencies: OreSpawn 4.1.7.115021 and optional Base Metals 3.0.3.115021.
+Published dependencies: OreSpawn 4.1.7.115021 and optional Base Metals 3.0.2.115021.
 Their player jars are SHA-256 pinned. No Modern Metals 1.15.2 release is
 available, so it is omitted from dependency pins and manual profiles.
 
