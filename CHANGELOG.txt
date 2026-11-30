@@ -1,12 +1,25 @@
+2.5.0.116051 for Minecraft 1.16.5
+
+All 33 gems move across from the current 1.15.2 work, including the bars and
+see-through door/trapdoor fixes. Use Java 8 and OreSpawn 4.1.7.116051. Base Metals 3.1.2.116051 and Modern Metals 3.0.0.116051 are optional.
+
+- Keeps the gem names, config keys, Fantasy modes and deposit distribution.
+- Updates recipes, GUI rendering, fluids and save hooks for native 1.16 APIs.
+- Converts older gem wall connections to the new wall states when upgrading saves.
+- Keeps bow, crossbow, shield and fishing rod model animations on the new renderer.
+- Retains mining requirements, Fortune, Silk Touch, XP, trades and recipe discovery.
+- Ore overlays keep the wider gap and their explicit texture coordinates.
+
 2.5.0.115021 for Minecraft 1.15.2
 
 Doors, trapdoors and bars no longer hide the terrain behind their gaps. Their
 placement and collision behaviour stay the same.
 
+The local 1.15 candidate now uses vanilla bar post/cap connections for all 33 gems. Its optional local Base Metals and Modern Metals profiles use player/mapped hash pins. Run pinLocalCompanions after rebuilding the siblings, then regenerate Eclipse separately. No Modern Metals 1.15 Maven release is assumed.
+
 All 33 gems move across from the 1.14.4 release, with the same names, config
 keys, recipes and deposit distribution. Use OreSpawn 4.1.7.115021 and Java 8;
-Base Metals 3.0.3.115021 and Modern Metals 3.0.0.115021 are optional.
-Bars connect like vanilla iron bars.
+Base Metals 3.0.2.115021 is optional.
 
 - Ore overlays keep the wider spacing and explicit texture coordinates.
 - Gem ores, decorative blocks, molten gems and projectiles use native 1.15 rendering.

@@ -74,7 +74,7 @@ public final class GemWorldgen {
             provider.ore(WorldgenProvider.OreDefinition.builder(rule, block)
                     .material(new ResourceLocation("orespawn", gem.name))
                     .retrogen(false)
-                    .dimension(OVERWORLD, gem::configure)
+                    .dimension(OVERWORLD, gem::configured)
                     .build());
             count++;
         }
@@ -118,7 +118,7 @@ public final class GemWorldgen {
             this.families = families;
         }
 
-        void configure(WorldgenProvider.OreDimensionDefinition.Builder placement) {
+        void configured(WorldgenProvider.OreDimensionDefinition.Builder placement) {
             placement.pattern(pattern).heightDistribution(height).spread(horizontal, vertical)
                     .nodeSize(2).discardChanceOnAirExposure(airDiscard);
             if (this == AMBER) {
@@ -153,10 +153,10 @@ public final class GemWorldgen {
             this.maxBlocks = maxBlocks;
         }
 
-        void configure(WorldgenProvider.OreDimensionDefinition.Builder placement) {
+        void configured(WorldgenProvider.OreDimensionDefinition.Builder placement) {
             placement.yRange(minY, maxY).attempts(attempts).quantityRange(minBlocks, maxBlocks)
                     .placementChannel(STANDARD);
-            setting.configure(placement);
+            setting.configured(placement);
         }
     }
 }

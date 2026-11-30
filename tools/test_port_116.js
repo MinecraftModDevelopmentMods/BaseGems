@@ -9,6 +9,22 @@ const base = 'data/basegems/';
 const gems = [...fs.readFileSync(path.join(root, 'src/main/java/zone/moddev/mc/basegems/data/Gem.java'), 'utf8')
   .matchAll(/new Gem\("([a-z]+)", "(Enable\w+)"/g)].map(m => m[1]);
 
+test('gem walls cover native none, low and tall connections without boolean properties', () => {
+  for (const gem of gems) {
+    const parts = load(`assets/basegems/blockstates/${gem}_wall.json`).multipart;
+    assert.equal(parts.filter(part => part.when.up === 'true').length, 1, gem);
+    for (const side of ['north','east','south','west']) {
+      for (const value of ['none','low','tall']) {
+        const matching = parts.filter(part => part.when[side] === value);
+        assert.equal(matching.length, value === 'none' ? 0 : 1, gem + ' ' + side + '=' + value);
+        if (matching.length) assert.ok(matching[0].apply.model.endsWith(value === 'tall' ? '_wall_side_tall' : '_wall_side'), gem);
+      }
+      assert.ok(!parts.some(part => ['true','false'].includes(part.when[side])), gem);
+    }
+    assert.equal(load(`assets/basegems/models/block/${gem}_wall_side_tall.json`).parent, 'minecraft:block/template_wall_side_tall', gem);
+  }
+});
+
 test('all gem ores use the wider Base Metals overlay spacing in blocks and inventory', () => {
   assert.equal(gems.length, 33);
   for (const gem of gems) {

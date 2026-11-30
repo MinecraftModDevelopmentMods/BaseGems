@@ -770,7 +770,7 @@
       },
       {
         "when": {
-          "north": "true"
+          "north": "low"
         },
         "apply": {
           "model": "basegems:block/{gem}_wall_side",
@@ -779,32 +779,71 @@
       },
       {
         "when": {
-          "east": "true"
+          "north": "tall"
         },
         "apply": {
-          "model": "basegems:block/{gem}_wall_side",
-          "y": 90,
+          "model": "basegems:block/{gem}_wall_side_tall",
           "uvlock": true
         }
       },
       {
         "when": {
-          "south": "true"
+          "east": "low"
         },
         "apply": {
           "model": "basegems:block/{gem}_wall_side",
-          "y": 180,
-          "uvlock": true
+          "uvlock": true,
+          "y": 90
         }
       },
       {
         "when": {
-          "west": "true"
+          "east": "tall"
+        },
+        "apply": {
+          "model": "basegems:block/{gem}_wall_side_tall",
+          "uvlock": true,
+          "y": 90
+        }
+      },
+      {
+        "when": {
+          "south": "low"
         },
         "apply": {
           "model": "basegems:block/{gem}_wall_side",
-          "y": 270,
-          "uvlock": true
+          "uvlock": true,
+          "y": 180
+        }
+      },
+      {
+        "when": {
+          "south": "tall"
+        },
+        "apply": {
+          "model": "basegems:block/{gem}_wall_side_tall",
+          "uvlock": true,
+          "y": 180
+        }
+      },
+      {
+        "when": {
+          "west": "low"
+        },
+        "apply": {
+          "model": "basegems:block/{gem}_wall_side",
+          "uvlock": true,
+          "y": 270
+        }
+      },
+      {
+        "when": {
+          "west": "tall"
+        },
+        "apply": {
+          "model": "basegems:block/{gem}_wall_side_tall",
+          "uvlock": true,
+          "y": 270
         }
       }
     ]

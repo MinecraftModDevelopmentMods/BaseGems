@@ -1,7 +1,6 @@
 package zone.moddev.mc.basegems;
 
 import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.DeferredWorkQueue;
 import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.common.Mod;
@@ -35,7 +34,7 @@ public final class BaseGems {
     }
 
     private void setup(FMLCommonSetupEvent event) {
-        DeferredWorkQueue.runLater(zone.moddev.mc.basegems.network.GameplaySettingsNetwork::register);
+        event.enqueueWork(zone.moddev.mc.basegems.network.GameplaySettingsNetwork::register);
     }
     private void enqueue(InterModEnqueueEvent event) { GemWorldgen.enqueue(); }
 }

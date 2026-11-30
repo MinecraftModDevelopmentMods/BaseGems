@@ -18,7 +18,7 @@ public final class CompatibilityDoubleSlabBlock extends SlabBlock {
         super(properties);
         this.harvestLevel = harvestLevel;
         this.single = single;
-        setDefaultState(getDefaultState().with(TYPE, SlabType.DOUBLE).with(WATERLOGGED, Boolean.FALSE));
+        registerDefaultState(defaultBlockState().setValue(TYPE, SlabType.DOUBLE).setValue(WATERLOGGED, Boolean.FALSE));
     }
 
     @Override public ToolType getHarvestTool(BlockState state) { return ToolType.PICKAXE; }

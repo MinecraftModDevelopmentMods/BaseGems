@@ -17,26 +17,26 @@ final class GemBlocks {
         Map<String, Block> blocks = new LinkedHashMap<>();
         Block storage = new HarvestBlock(properties(gem), harvest);
         blocks.put(name + "_block", storage);
-        blocks.put(name + "_ore", new GemOreBlock(gem, Block.Properties.create(Material.ROCK)
-                .sound(SoundType.STONE).hardnessAndResistance(3, 5).variableOpacity()));
-        blocks.put(name + "_plate", new PlateBlock(properties(gem).variableOpacity(), harvest));
-        blocks.put(name + "_bars", new HarvestPane(properties(gem).variableOpacity().notSolid(), harvest));
-        blocks.put(name + "_door", new HarvestDoor(properties(gem).variableOpacity().notSolid(), harvest));
-        blocks.put(name + "_trapdoor", new HarvestTrapDoor(properties(gem).variableOpacity().notSolid(), harvest));
-        blocks.put(name + "_button", new HarvestButton(properties(gem).doesNotBlockMovement(), harvest));
-        blocks.put(name + "_lever", new HarvestLever(properties(gem).doesNotBlockMovement(), harvest));
+        blocks.put(name + "_ore", new GemOreBlock(gem, Block.Properties.of(Material.STONE)
+                .sound(SoundType.STONE).requiresCorrectToolForDrops().strength(3, 5).dynamicShape()));
+        blocks.put(name + "_plate", new PlateBlock(properties(gem).dynamicShape(), harvest));
+        blocks.put(name + "_bars", new HarvestPane(properties(gem).dynamicShape().noOcclusion(), harvest));
+        blocks.put(name + "_door", new HarvestDoor(properties(gem).dynamicShape().noOcclusion(), harvest));
+        blocks.put(name + "_trapdoor", new HarvestTrapDoor(properties(gem).dynamicShape().noOcclusion(), harvest));
+        blocks.put(name + "_button", new HarvestButton(properties(gem).noCollission(), harvest));
+        blocks.put(name + "_lever", new HarvestLever(properties(gem).noCollission(), harvest));
         blocks.put(name + "_pressure_plate", new HarvestPressurePlate(properties(gem), harvest));
         SlabBlock slab = new HarvestSlab(properties(gem), harvest);
         blocks.put(name + "_slab", slab);
         blocks.put("double_" + name + "_slab", new CompatibilityDoubleSlabBlock(properties(gem), harvest, slab));
-        blocks.put(name + "_stairs", new HarvestStairs(storage.getDefaultState(), properties(gem), harvest));
+        blocks.put(name + "_stairs", new HarvestStairs(storage.defaultBlockState(), properties(gem), harvest));
         blocks.put(name + "_wall", new HarvestWall(properties(gem), harvest));
         return blocks;
     }
 
     private static Block.Properties properties(Gem gem) {
-        return Block.Properties.create(Material.ROCK).sound(SoundType.STONE)
-                .hardnessAndResistance(gem.hardness(), gem.hardness() * 2);
+        return Block.Properties.of(Material.STONE).sound(SoundType.STONE).requiresCorrectToolForDrops()
+                .strength(gem.hardness(), gem.hardness() * 2);
     }
 
     private static class HarvestBlock extends Block {

@@ -24,35 +24,35 @@ public final class GemBlastingRecipe extends BlastingRecipe {
     }
 
     private boolean allowed() {
-        return GemConfig.allows(getRecipeOutput().getItem().getRegistryName().getPath());
+        return GemConfig.allows(getResultItem().getItem().getRegistryName().getPath());
     }
 
     @Override public boolean matches(IInventory inventory, World world) {
         return allowed() && super.matches(inventory, world);
     }
 
-    @Override public ItemStack getCraftingResult(IInventory inventory) {
-        return allowed() ? super.getCraftingResult(inventory) : ItemStack.EMPTY;
+    @Override public ItemStack assemble(IInventory inventory) {
+        return allowed() ? super.assemble(inventory) : ItemStack.EMPTY;
     }
 
-    @Override public boolean isDynamic() { return !allowed(); }
+    @Override public boolean isSpecial() { return !allowed(); }
     @Override public IRecipeSerializer<?> getSerializer() { return SERIALIZER; }
 
     private static final class Serializer extends net.minecraftforge.registries.ForgeRegistryEntry<IRecipeSerializer<?>> implements IRecipeSerializer<GemBlastingRecipe> {
         private Serializer() { setRegistryName(BaseGems.MOD_ID, "blasting"); }
-        @Override public GemBlastingRecipe read(ResourceLocation id, JsonObject json) {
-            return new GemBlastingRecipe(id, Ingredient.deserialize(json.get("ingredient")),
-                    CraftingHelper.getItemStack(JSONUtils.getJsonObject(json, "result"), true),
-                    JSONUtils.getFloat(json, "experience", 0.0F));
+        @Override public GemBlastingRecipe fromJson(ResourceLocation id, JsonObject json) {
+            return new GemBlastingRecipe(id, Ingredient.fromJson(json.get("ingredient")),
+                    CraftingHelper.getItemStack(JSONUtils.getAsJsonObject(json, "result"), true),
+                    JSONUtils.getAsFloat(json, "experience", 0.0F));
         }
 
-        @Override public GemBlastingRecipe read(ResourceLocation id, PacketBuffer buffer) {
-            return new GemBlastingRecipe(id, Ingredient.read(buffer), buffer.readItemStack(), buffer.readFloat());
+        @Override public GemBlastingRecipe fromNetwork(ResourceLocation id, PacketBuffer buffer) {
+            return new GemBlastingRecipe(id, Ingredient.fromNetwork(buffer), buffer.readItem(), buffer.readFloat());
         }
 
-        @Override public void write(PacketBuffer buffer, GemBlastingRecipe recipe) {
-            recipe.getIngredients().get(0).write(buffer);
-            buffer.writeItemStack(recipe.getRecipeOutput());
+        @Override public void toNetwork(PacketBuffer buffer, GemBlastingRecipe recipe) {
+            recipe.getIngredients().get(0).toNetwork(buffer);
+            buffer.writeItem(recipe.getResultItem());
             buffer.writeFloat(recipe.getExperience());
         }
 

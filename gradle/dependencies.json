@@ -1,23 +1,23 @@
 [
   {
     "id": "orespawn",
-    "coordinate": "zone.moddev.mc.orespawn:OreSpawn:4.1.7.115021",
+    "coordinate": "zone.moddev.mc.orespawn:OreSpawn:4.1.7.116051",
     "repository": "https://maven.moddev.zone/releases",
-    "sha256": "5CDF25E6D98560CBEF8366D6D1589B66E99A386859E5D659ACBB2B806FCF8F3D",
+    "sha256": "310022CCDA2C6A4D118F94C72838ACC8020C2F594F2E93754DC19D2644B8E9FC",
     "runtime": true
   },
   {
     "id": "basemetals",
-    "coordinate": "zone.moddev.mc.basemetals:BaseMetals:3.0.3.115021",
+    "coordinate": "zone.moddev.mc.basemetals:BaseMetals:3.1.2.116051",
     "repository": "https://maven.moddev.zone/releases",
-    "sha256": "5C7CF937C10D1F131E2716D6242B1B56EEBE051CF8F1B267AA78E6B9AD6784C1",
+    "sha256": "1816919FEF35908AB42F5F4C32AA05E9DF3255AE9090AA83AB14F232591DA046",
     "runtime": false
   },
   {
     "id": "modernmetals",
-    "coordinate": "zone.moddev.mc.modernmetals:ModernMetals:3.0.0.115021",
+    "coordinate": "zone.moddev.mc.modernmetals:ModernMetals:3.0.0.116051",
     "repository": "https://maven.moddev.zone/releases",
     "runtime": false,
-    "sha256": "CE6F05F9561CA9621765DC13FE63B24228ACAE2D33CE9968F8EE8F24F899AD7C"
+    "sha256": "3F6F869A1B385C514F538FCD03A163CE6551A484CE6EA5DCBA0BDBCD410650B3"
   }
 ]

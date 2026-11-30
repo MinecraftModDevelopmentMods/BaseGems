@@ -45,10 +45,10 @@ final class LegacyDoorStates {
 
                 BlockState bottom = LegacyWorldDataHook.legacyState(door, door.getRegistryName().getPath(), lower.meta(i));
                 BlockState top = LegacyWorldDataHook.legacyState(door, door.getRegistryName().getPath(), upper.meta(upperIndex));
-                BlockState correctedBottom = bottom.with(DoorBlock.HINGE, top.get(DoorBlock.HINGE))
-                        .with(DoorBlock.POWERED, top.get(DoorBlock.POWERED));
-                BlockState correctedTop = top.with(DoorBlock.FACING, bottom.get(DoorBlock.FACING))
-                        .with(DoorBlock.OPEN, bottom.get(DoorBlock.OPEN));
+                BlockState correctedBottom = bottom.setValue(DoorBlock.HINGE, top.getValue(DoorBlock.HINGE))
+                        .setValue(DoorBlock.POWERED, top.getValue(DoorBlock.POWERED));
+                BlockState correctedTop = top.setValue(DoorBlock.FACING, bottom.getValue(DoorBlock.FACING))
+                        .setValue(DoorBlock.OPEN, bottom.getValue(DoorBlock.OPEN));
                 corrections.add(correction(y, i, correctedBottom));
                 corrections.add(correction(upperY, upperIndex, correctedTop));
             }
@@ -83,9 +83,9 @@ final class LegacyDoorStates {
             });
             BitArray flattened = new BitArray(bits(palette.size()), SECTION_SIZE);
             for (int index = 0; index < SECTION_SIZE; index++) {
-                flattened.setAt(index, indices.getOrDefault(index, original.getAt(index)));
+                flattened.set(index, indices.getOrDefault(index, original.get(index)));
             }
-            section.putLongArray("BlockStates", flattened.getBackingLongArray());
+            section.putLongArray("BlockStates", flattened.getRaw());
         }
         level.remove(MARKER);
     }

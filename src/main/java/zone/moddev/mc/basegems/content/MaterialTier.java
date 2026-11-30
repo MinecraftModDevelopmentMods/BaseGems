@@ -1,5 +1,7 @@
 package zone.moddev.mc.basegems.content;
 
+import net.minecraft.item.Item;
+
 import java.util.function.Supplier;
 
 import zone.moddev.mc.basegems.data.Gem;
@@ -15,15 +17,15 @@ public final class MaterialTier implements IItemTier {
 
     public MaterialTier(Gem material) {
         this.material = material;
-        final ItemTags.Wrapper tag = new ItemTags.Wrapper(new ResourceLocation(material.repairIngredientTag()));
-        this.repair = () -> Ingredient.fromTag(tag);
+        final net.minecraft.tags.ITag.INamedTag<Item> tag = ItemTags.createOptional(new ResourceLocation(material.repairIngredientTag()));
+        this.repair = () -> Ingredient.of(tag);
     }
 
     public Gem material() { return material; }
-    @Override public int getMaxUses() { return material.toolDurability(); }
-    @Override public float getEfficiency() { return material.toolEfficiency(); }
-    @Override public float getAttackDamage() { return material.baseAttackDamage(); }
-    @Override public int getHarvestLevel() { return material.toolLevel(); }
-    @Override public int getEnchantability() { return material.enchantability(); }
-    @Override public Ingredient getRepairMaterial() { return repair.get(); }
+    @Override public int getUses() { return material.toolDurability(); }
+    @Override public float getSpeed() { return material.toolEfficiency(); }
+    @Override public float getAttackDamageBonus() { return material.baseAttackDamage(); }
+    @Override public int getLevel() { return material.toolLevel(); }
+    @Override public int getEnchantmentValue() { return material.enchantability(); }
+    @Override public Ingredient getRepairIngredient() { return repair.get(); }
 }

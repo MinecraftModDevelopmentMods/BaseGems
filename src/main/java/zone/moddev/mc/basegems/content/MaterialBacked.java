@@ -10,7 +10,7 @@ public interface MaterialBacked {
     Gem gem();
 
     default boolean isMaterialRepairIngredient(ItemStack repair) {
-        return new ItemTags.Wrapper(new ResourceLocation(
+        return ItemTags.createOptional(new ResourceLocation(
                 gem().repairIngredientTag())).contains(repair.getItem());
     }
 }

@@ -53,7 +53,7 @@ public final class CrushingRecipe implements IRecipe<IInventory> {
     @Nullable
     public static IRecipe find(World world, ItemStack input) {
         Inventory inventory = new Inventory(1);
-        inventory.setInventorySlotContents(0, input);
+        inventory.setItem(0, input);
         for (IRecipe recipe : world.getRecipeManager().getRecipes()) {
             ResourceLocation type = Registry.RECIPE_TYPE.getKey(recipe.getType());
             if ((recipe instanceof CrushingRecipe || BASE_METALS_TYPE.equals(type) || MODERN_METALS_TYPE.equals(type))
@@ -66,11 +66,11 @@ public final class CrushingRecipe implements IRecipe<IInventory> {
 
     @Override public boolean matches(IInventory inventory, World world) {
         return GemConfig.allows(result.getItem().getRegistryName().getPath())
-                && inventory.getSizeInventory() > 0 && ingredient.test(inventory.getStackInSlot(0));
+                && inventory.getContainerSize() > 0 && ingredient.test(inventory.getItem(0));
     }
-    @Override public ItemStack getCraftingResult(IInventory inventory) { return result.copy(); }
-    @Override public boolean canFit(int width, int height) { return width * height >= 1; }
-    @Override public ItemStack getRecipeOutput() { return result.copy(); }
+    @Override public ItemStack assemble(IInventory inventory) { return result.copy(); }
+    @Override public boolean canCraftInDimensions(int width, int height) { return width * height >= 1; }
+    @Override public ItemStack getResultItem() { return result.copy(); }
     @Override public ResourceLocation getId() { return id; }
     @Override public IRecipeSerializer<?> getSerializer() { return SERIALIZER; }
     @Override public IRecipeType<CrushingRecipe> getType() { return TYPE; }
@@ -79,11 +79,11 @@ public final class CrushingRecipe implements IRecipe<IInventory> {
         ingredients.add(ingredient);
         return ingredients;
     }
-    @Override public boolean isDynamic() { return true; }
+    @Override public boolean isSpecial() { return true; }
 
     public static final class Serializer extends net.minecraftforge.registries.ForgeRegistryEntry<IRecipeSerializer<?>> implements IRecipeSerializer<IRecipe<?>> {
         private Serializer() { setRegistryName(TYPE_ID); }
-        @Override public IRecipe read(ResourceLocation id, JsonObject json) {
+        @Override public IRecipe fromJson(ResourceLocation id, JsonObject json) {
             ItemStack result = CraftingHelper.getItemStack(json.getAsJsonObject("result"), true);
             // Keep disabled gems in the local type, which still rejects them in matches().
             if (GemConfig.allows(result.getItem().getRegistryName().getPath())) {
@@ -95,18 +95,18 @@ public final class CrushingRecipe implements IRecipe<IInventory> {
                     shared.addProperty("type", host.toString());
                     shared.add("ingredient", json.get("ingredient"));
                     shared.add("result", json.get("result"));
-                    return RecipeManager.deserializeRecipe(id, shared);
+                    return RecipeManager.fromJson(id, shared);
                 }
             }
-            return new CrushingRecipe(id, Ingredient.deserialize(json.get("ingredient")), result);
+            return new CrushingRecipe(id, Ingredient.fromJson(json.get("ingredient")), result);
         }
-        @Override public CrushingRecipe read(ResourceLocation id, PacketBuffer buffer) {
-            return new CrushingRecipe(id, Ingredient.read(buffer), buffer.readItemStack());
+        @Override public CrushingRecipe fromNetwork(ResourceLocation id, PacketBuffer buffer) {
+            return new CrushingRecipe(id, Ingredient.fromNetwork(buffer), buffer.readItem());
         }
-        @Override public void write(PacketBuffer buffer, IRecipe value) {
+        @Override public void toNetwork(PacketBuffer buffer, IRecipe value) {
             CrushingRecipe recipe = (CrushingRecipe) value;
-            recipe.ingredient.write(buffer);
-            buffer.writeItemStack(recipe.result);
+            recipe.ingredient.toNetwork(buffer);
+            buffer.writeItem(recipe.result);
         }
     }
 }
